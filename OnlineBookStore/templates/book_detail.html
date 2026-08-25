@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% if book.image %}
+    <img src="{{ book.image.url }}" alt="{{ book.title }}" style="max-width:200px;">
+{% else %}
+    <p>No image available</p>
+{% endif %}
+<h2>{{ book.title }}</h2>
+<p>{{ book.description }}</p>
+<p><strong>Author:</strong> {{ book.author }}</p>
+<p><strong>Price:</strong> ₹{{ book.price }}</p>
+<p><strong>In stock:</strong> {{ book.stock }}</p>
+
+{% if book.stock > 0 %}
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'add_to_cart' book.id %}">
+        {% csrf_token %}
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" max="{{ book.stock }}" value="1">
+        <button type="submit">Add to cart</button>
+    </form>
+    {% else %}
+        <p><a href="{% url 'login' %}?next={% url 'book_details' book.id %}">Log in</a> to add this book to your cart.</p>
+    {% endif %}
+{% else %}
+    <p><strong>Out of stock</strong></p>
+{% endif %}
+{% endblock %}

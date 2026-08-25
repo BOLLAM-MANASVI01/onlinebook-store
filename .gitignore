@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+venv/
+newenv/
+env/
+.venv/
+
+# Django
+*.sqlite3
+staticfiles/
+.env
+# Note: media/ is NOT ignored here because it holds the demo book cover
+# images used by seed_data.py. In a real production app, user-uploaded
+# media should be excluded and served from external storage instead.
+
+# IDE
+.vscode/
+.idea/
+staticfiles/
